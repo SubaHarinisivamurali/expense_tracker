@@ -46,6 +46,15 @@ def home():
             category_totals[category] += expense["amount"]
         else:
             category_totals[category] = expense["amount"]
+    monthly_totals = {}
+
+    for expense in expenses:
+        month = expense["date"][:7]
+
+        if month in monthly_totals:
+            monthly_totals[month] += expense["amount"]
+        else:
+            monthly_totals[month] = expense["amount"]
 
 
     return render_template(
@@ -53,6 +62,7 @@ def home():
         expenses=expenses,
         total=total,
         category_totals=category_totals,
+        monthly_totals=monthly_totals,
         today=date.today().isoformat()
     )
 
