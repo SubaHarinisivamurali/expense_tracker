@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .total {
+            background-color: #e8f5e9;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .total h2 {
+            color: #2e7d32;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        input, select, button {
+            padding: 12px;
+            font-size: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1b5e20;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #eeeeee;
+        }
+
+        .empty {
+            text-align: center;
+            color: gray;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Expense Tracker</h1>
+
+    <div class="total">
+        <h3>Total Expenses</h3>
+        <h2>₹ {{ "%.2f"|format(total) }}</h2>
+    </div>
+
+    <h2>Add New Expense</h2>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="title"
+            placeholder="Expense Name"
+            required
+        >
+
+        <select name="category" required>
+            <option value="">Select Category</option>
+            <option value="Food">Food</option>
+            <option value="Travel">Travel</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Education">Education</option>
+            <option value="Others">Others</option>
+        </select>
+
+        <input
+            type="number"
+            name="amount"
+            placeholder="Enter Amount"
+            min="0.01"
+            step="0.01"
+            required
+        >
+
+        <input
+            type="date"
+            name="expense_date"
+            value="{{ today }}"
+            required
+        >
+
+        <button type="submit">Add Expense</button>
+
+    </form>
+
+    <h2>Expense List</h2>
+
+    <table>
+
+        <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Date</th>
+        </tr>
+
+        {% for expense in expenses %}
+
+        <tr>
+            <td>{{ expense.title }}</td>
+            <td>{{ expense.category }}</td>
+            <td>₹ {{ "%.2f"|format(expense.amount) }}</td>
+            <td>{{ expense.date }}</td>
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="4" class="empty">
+                No expenses added yet.
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>
