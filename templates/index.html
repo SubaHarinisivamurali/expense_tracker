@@ -136,6 +136,29 @@
 
     </form>
 
+    <h2>Category-wise Summary</h2>
+
+    <table>
+        <tr>
+            <th>Category</th>
+            <th>Total Amount</th>
+        </tr>
+
+        {% for category, amount in category_totals.items() %}
+        <tr>
+            <td>{{ category }}</td>
+            <td>₹ {{ "%.2f"|format(amount) }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="2" class="empty">
+                No category expenses yet.
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+
     <h2>Expense List</h2>
 
     <table>

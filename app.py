@@ -37,10 +37,22 @@ def home():
 
     total = sum(expense["amount"] for expense in expenses)
 
+    category_totals = {}
+
+    for expense in expenses:
+        category = expense["category"]
+
+        if category in category_totals:
+            category_totals[category] += expense["amount"]
+        else:
+            category_totals[category] = expense["amount"]
+
+
     return render_template(
         "index.html",
         expenses=expenses,
         total=total,
+        category_totals=category_totals,
         today=date.today().isoformat()
     )
 
